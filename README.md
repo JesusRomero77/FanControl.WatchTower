@@ -146,4 +146,4 @@ WatchTower embeds [Newtonsoft.Json](https://www.newtonsoft.com/json) (Copyright 
 
 ## Version
 
-1.0
+1.1
