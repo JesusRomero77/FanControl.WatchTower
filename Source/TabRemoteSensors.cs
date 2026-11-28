@@ -188,7 +188,7 @@ namespace WatchTower
                 error = Translator.Translate(TextId.RemoteIpIncomplete);
                 return false;
             }
-            
+
             if (!HasUnsavedChanges) return true;
 
             bool fileExists = File.Exists(ConfigFilePath);
