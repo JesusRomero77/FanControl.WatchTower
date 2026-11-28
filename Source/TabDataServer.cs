@@ -197,7 +197,7 @@ namespace WatchTower
         {
             error = null;
             if (!HasUnsavedChanges) return true;
-            
+
             bool fileExists = File.Exists(ConfigFilePath);
             bool needsInitialPassword = _savedPassword.Length == 0;
 
