@@ -200,7 +200,6 @@ namespace WatchTower
             
             bool fileExists = File.Exists(ConfigFilePath);
             bool needsInitialPassword = _savedPassword.Length == 0;
-            if (!HasUnsavedChanges && fileExists && !needsInitialPassword) return true;
 
             // En un archivo nuevo se escribe el puerto; en uno existente, solo si ha cambiado.
             bool writePort = !fileExists || TypedPort != _savedPort;
