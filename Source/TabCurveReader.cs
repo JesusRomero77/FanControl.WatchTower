@@ -99,7 +99,6 @@ namespace WatchTower
         {
             error = null;
             if (!HasUnsavedChanges) return true;
-            if (!HasUnsavedChanges && File.Exists(LoggerConfigFile.FilePath)) return true;
 
             LoggerConfig storedConfig = LoggerConfigFile.Load(out error);
             if (storedConfig == null) return false;
