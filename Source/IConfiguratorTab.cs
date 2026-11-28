@@ -30,11 +30,13 @@ namespace WatchTower
         /// </summary>
         event EventHandler FanControlPathRequested;
 
+
         /// <summary>
         /// MainForm la llama en todas las pestañas al elegir Archivo > Guardar, tengan o no cambios.
         /// Cada pestaña decide qué escribe: si hay cambios, modifica solo lo cambiado en el XML de su
-        /// plugin conservando el resto; si no los hay y el XML no existe, lo crea con los campos vacíos;
-        /// si no los hay y ya existe, no lo toca. Devuelve false y un mensaje en 'error' si falla.
+        /// plugin conservando el resto (y lo crea si aún no existe); si no los hay, no toca nada, de modo
+        /// que un plugin que el usuario no ha configurado no recibe ningún XML.
+        /// Devuelve false y un mensaje en 'error' si falla.
         /// </summary>
         bool Save(out string error);
     }
