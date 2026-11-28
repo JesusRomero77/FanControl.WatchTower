@@ -42,6 +42,17 @@ namespace WatchTower
         /// </summary>
         public event EventHandler FanControlPathRequested;
 
+        public string Title => TabTitle;
+
+        public bool HasUnsavedChanges => _changedProfileFileNames.Count > 0 || HasLanguageChanged;
+
+        // True si el usuario ha cambiado el idioma de la app desde que se leyó el del XML, y el XML del
+        // plugin ya existe. Si no existe, cambiar solo el idioma no cuenta como configurar CurveReader y
+        // no lo crea: el idioma de la app ya se recuerda en WatchTowerSettings.xml. Cuando el usuario
+        // configure algún perfil y guarde, el XML nacerá con el idioma actual.
+        private bool HasLanguageChanged => _languageBaselineCaptured && File.Exists(LoggerConfigFile.FilePath) &&
+            !string.Equals(_savedLanguageName, Translator.CurrentLanguageName, StringComparison.OrdinalIgnoreCase);
+
         public TabCurveReader()
         {
             InitializeComponent();
@@ -50,15 +61,6 @@ namespace WatchTower
             profileConfigPanel.ShowCurvesSection = true;
             profileConfigPanel.ItemChanged += (sender, e) => MarkProfileChanged();
         }
-
-        public string Title => TabTitle;
-
-        public bool HasUnsavedChanges => _changedProfileFileNames.Count > 0 || HasLanguageChanged;
-
-        // True si el usuario ha cambiado el idioma de la app desde que se leyó el del XML.
-        private bool HasLanguageChanged =>
-            _languageBaselineCaptured &&
-            !string.Equals(_savedLanguageName, Translator.CurrentLanguageName, StringComparison.OrdinalIgnoreCase);
 
         // Escribe en cada etiqueta el texto del idioma actual y reconstruye el panel de filas.
         // La primera vez que se llama (al abrir la app, antes de que el usuario toque nada) se anota
