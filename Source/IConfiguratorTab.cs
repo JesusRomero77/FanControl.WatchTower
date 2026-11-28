@@ -30,7 +30,6 @@ namespace WatchTower
         /// </summary>
         event EventHandler FanControlPathRequested;
 
-
         /// <summary>
         /// MainForm la llama en todas las pestañas al elegir Archivo > Guardar, tengan o no cambios.
         /// Cada pestaña decide qué escribe: si hay cambios, modifica solo lo cambiado en el XML de su
