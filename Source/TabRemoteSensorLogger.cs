@@ -186,9 +186,6 @@ namespace WatchTower
 
             if (!HasUnsavedChanges) return true;
 
-            bool fileExists = File.Exists(LoggerConfigFile.RemoteFilePath);
-            if (!HasUnsavedChanges && fileExists) return true;
-
             string normalizedPort = "";
             if (CurrentPort.Length > 0)
             {
