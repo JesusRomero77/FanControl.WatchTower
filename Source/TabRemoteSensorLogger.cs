@@ -184,6 +184,8 @@ namespace WatchTower
                 return false;
             }
 
+            if (!HasUnsavedChanges) return true;
+
             bool fileExists = File.Exists(LoggerConfigFile.RemoteFilePath);
             if (!HasUnsavedChanges && fileExists) return true;
 
