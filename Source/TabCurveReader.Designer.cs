@@ -21,6 +21,7 @@
             this.profileLabel = new System.Windows.Forms.Label();
             this.profilesComboBox = new System.Windows.Forms.ComboBox();
             this.refreshProfilesButton = new System.Windows.Forms.Button();
+            this.defaultsHintLabel = new System.Windows.Forms.Label();
             this.profileConfigPanel = new WatchTower.ProfileConfigPanel();
             this.mainToolTip = new System.Windows.Forms.ToolTip(this.components);
             this.SuspendLayout();
@@ -61,6 +62,19 @@
             this.refreshProfilesButton.UseVisualStyleBackColor = true;
             this.refreshProfilesButton.Click += new System.EventHandler(this.RefreshProfilesButton_Click);
             // 
+            // defaultsHintLabel
+            // 
+            this.defaultsHintLabel.AutoSize = false;
+            this.defaultsHintLabel.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.defaultsHintLabel.ForeColor = System.Drawing.Color.Red;
+            this.defaultsHintLabel.Location = new System.Drawing.Point(430, 15);
+            this.defaultsHintLabel.Name = "defaultsHintLabel";
+            this.defaultsHintLabel.Size = new System.Drawing.Size(305, 60);
+            this.defaultsHintLabel.TabIndex = 4;
+            this.defaultsHintLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.defaultsHintLabel.UseMnemonic = false;
+            this.defaultsHintLabel.Visible = false;
+            // 
             // profileConfigPanel
             // 
             this.profileConfigPanel.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
@@ -80,6 +94,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.profileConfigPanel);
             this.Controls.Add(this.refreshProfilesButton);
+            this.Controls.Add(this.defaultsHintLabel);
             this.Controls.Add(this.profilesComboBox);
             this.Controls.Add(this.profileLabel);
             this.Font = new System.Drawing.Font("Segoe UI", 12F);
@@ -96,6 +111,7 @@
         private System.Windows.Forms.Label profileLabel;
         private System.Windows.Forms.ComboBox profilesComboBox;
         private System.Windows.Forms.Button refreshProfilesButton;
+        private System.Windows.Forms.Label defaultsHintLabel;
         private WatchTower.ProfileConfigPanel profileConfigPanel;
         private System.Windows.Forms.ToolTip mainToolTip;
     }

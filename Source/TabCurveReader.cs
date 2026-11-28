@@ -31,6 +31,10 @@ namespace WatchTower
         private readonly HashSet<string> _changedProfileFileNames =
             new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
+        // Perfiles (por nombre de archivo) que ya tienen ajustes en el XML, porque venían guardados o se
+        // han guardado en esta sesión. En ellos no tiene sentido el aviso de los valores por defecto.
+        private readonly HashSet<string> _storedProfileFileNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
         // Idioma que tiene el XML del log (o el de la app, si el XML no existe o no lo indica). Si el
         // idioma de la app difiere de este, hay un cambio pendiente de guardar.
         private string _savedLanguageName;
@@ -71,6 +75,7 @@ namespace WatchTower
 
             profileLabel.Text = Translator.Translate(TextId.Profile);
             mainToolTip.SetToolTip(refreshProfilesButton, Translator.Translate(TextId.RefreshProfiles));
+            defaultsHintLabel.Text = Translator.Translate(TextId.DefaultValuesHint);
             BuildProfileConfigPanel();
         }
 
@@ -122,15 +127,20 @@ namespace WatchTower
 
             if (!LoggerConfigFile.Save(storedConfig, out error)) return false;
 
+            _storedProfileFileNames.UnionWith(_changedProfileFileNames);
             _changedProfileFileNames.Clear();
             _savedLanguageName = Translator.CurrentLanguageName;
             return true;
         }
 
-        // Anota que el perfil que se está editando tiene cambios sin guardar.
+        // Anota que el perfil que se está editando tiene cambios sin guardar y oculta el aviso de los
+        // valores por defecto, porque ya tiene ajustes propios.
         private void MarkProfileChanged()
         {
-            if (_profileConfig != null) _changedProfileFileNames.Add(_profileConfig.FileName);
+            if (_profileConfig == null) return;
+
+            _changedProfileFileNames.Add(_profileConfig.FileName);
+            UpdateDefaultsHint();
         }
 
         // Rellena el desplegable con los perfiles de la carpeta que indica el CACHE y deja
@@ -200,6 +210,11 @@ namespace WatchTower
             _profileConfig = ProfileConfigBuilder.Build(
                 selected.FileName, content, storedConfig.FindProfile(selected.FileName));
             _openedProfileConfigs[selected.FileName] = _profileConfig;
+
+            // Si el XML ya tenía ajustes de este perfil, no son los valores por defecto.
+            if (storedConfig.FindProfile(selected.FileName) != null)
+                _storedProfileFileNames.Add(selected.FileName);
+
             BuildProfileConfigPanel();
         }
 
@@ -221,6 +236,18 @@ namespace WatchTower
         private void BuildProfileConfigPanel()
         {
             profileConfigPanel.Build(_profileConfig);
+            UpdateDefaultsHint();
+        }
+
+        // Muestra el aviso solo si hay un perfil seleccionado que aún no tiene ajustes propios: ni
+        // guardados en el XML ni cambiados por el usuario en esta sesión.
+        private void UpdateDefaultsHint()
+        {
+            bool hasOwnSettings = _profileConfig != null &&
+                (_changedProfileFileNames.Contains(_profileConfig.FileName) ||
+                 _storedProfileFileNames.Contains(_profileConfig.FileName));
+
+            defaultsHintLabel.Visible = _profileConfig != null && !hasOwnSettings;
         }
     }
 }

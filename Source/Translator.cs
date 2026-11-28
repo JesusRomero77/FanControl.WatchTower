@@ -13,7 +13,7 @@ namespace WatchTower
         File, Save, Exit,
         Settings, Language, FanControlPath,
         Help, ViewHelp, About,
-        Profile, RefreshProfiles,
+        Profile, RefreshProfiles, DefaultValuesHint,
         Controls, Curves, Sensors,
         Log, Interval, ChangeThreshold,
         CurvesNotRecorded,
@@ -32,7 +32,7 @@ namespace WatchTower
         LoggerStatusIdle, LoggerStatusConnecting, LoggerStatusRecording, LoggerStatusStale,
         LoggerStatusUnreachable, LoggerStatusUnreachableShort, LoggerStatusUnauthorized,
         LoggerStatusUnauthorizedShort, LoggerStatusFailed, LoggerStatusProfileLoaded,
-        LoggerStatusNoProfile, LoggerStatusBusy
+        LoggerStatusNoProfile, LoggerStatusBusy,
     }
 
     /// <summary>
